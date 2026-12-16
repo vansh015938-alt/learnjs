@@ -1,0 +1,133 @@
+EXPENSE TRACKER - LEARNING TASKS CHECKLIST
+=========================================
+
+Goal:
+Build a browser-based Expense Tracker in plain HTML, CSS, and JavaScript
+(no frameworks, libraries, or TypeScript) while learning core modern JS.
+
+How to Run Locally:
+1. Open a terminal in this folder.
+2. Run: python server.py
+3. Open http://localhost:8000 in your browser (keep DevTools Console open).
+
+------------------------------------------------------------------------
+TASKS TO COMPLETE (IN ORDER)
+------------------------------------------------------------------------
+
+[ ] Setup Check
+    - Verify index.html, style.css, app.js, storage.js, and server.py work
+      over http://localhost:8000 with zero browser console errors.
+
+[ ] Task 1 (Feature 1): Add an Expense + Form Validation
+    Files: app.js (state, DOM queries, handleAddExpense, init)
+    What to build:
+    - Prevent page reload on form submit using event.preventDefault().
+    - Read and trim #title-input, parse #amount-input with Number(), and read
+      #category-input.
+    - Reject empty titles and amounts <= 0 (or NaN) by showing an error in
+      #form-error.
+    - Clear #form-error, create { id, title, amount, category }, append to
+      expenses using spread (...), reset the form, and log/re-render.
+    Concepts: let/const, objects & arrays, spread, form events, arrow
+              functions, DOM updates.
+
+[ ] Task 2 (Feature 2): Display All Expenses + Empty Message
+    Files: app.js (renderExpenses, renderApp)
+    What to build:
+    - Show #empty-message when there are 0 expenses to display, and hide it
+      otherwise.
+    - Convert each expense object into an <li class="expense-item"> string
+      using map(), object destructuring, and template literals.
+    - Render the HTML into #expense-list.
+    Concepts: map, destructuring, template literals, DOM updates.
+
+[ ] Task 3 (Feature 3): Delete an Expense with Confirmation
+    Files: app.js (handleDeleteExpense, init)
+    What to build:
+    - Attach one click listener on #expense-list (event delegation) and check
+      for clicks on .delete-btn using event.target.closest('.delete-btn').
+    - Safely read the expense id using optional chaining (?.).
+    - Look up the expense object using find() and show window.confirm() with
+      its title.
+    - Remove the expense immutably using filter() and re-render.
+    Concepts: event delegation, optional chaining (?.), find, filter,
+              template literals.
+
+[ ] Task 4 (Feature 4): Show the Total Amount
+    Files: app.js (renderTotal, renderApp)
+    What to build:
+    - Sum expense amounts using reduce().
+    - Format to 2 decimal places (.toFixed(2)) and display in #total-amount.
+    Concepts: reduce, arrow functions, template literals, DOM updates.
+
+[ ] Task 5 (Feature 5): Persist Expenses with localStorage
+    Files: storage.js (STORAGE_KEY, loadExpenses, saveExpenses),
+           app.js (import, init, renderApp)
+    What to build:
+    - In storage.js, export loadExpenses() and saveExpenses(expenses).
+    - Use JSON.stringify() / JSON.parse(), localStorage.getItem/setItem,
+      nullish coalescing (??), and try/catch so missing or corrupted storage
+      returns [] safely.
+    - Import both functions into app.js, load on startup in init(), and save
+      on updates in renderApp().
+    Concepts: import/export, localStorage, JSON, try/catch,
+              nullish coalescing (??).
+
+[ ] Task 6 (Feature 6): Filter by Category
+    Files: app.js (selectedCategory state, handleFilterChange,
+           getVisibleExpenses, renderExpenses, init)
+    What to build:
+    - Track selectedCategory (default 'all').
+    - Listen for 'change' on #filter-category, update selectedCategory, and
+      re-render.
+    - In getVisibleExpenses(), filter expenses using filter() unless
+      selectedCategory === 'all'.
+    Concepts: let/const, filter, DOM updates.
+
+[ ] Task 7 (Feature 7): Sort by Amount
+    Files: app.js (sortOrder state, handleSortChange, getVisibleExpenses, init)
+    What to build:
+    - Track sortOrder (default 'none').
+    - Listen for 'change' on #sort-amount, update sortOrder, and re-render.
+    - In getVisibleExpenses(), sort filtered expenses by amount ('asc' or
+      'desc') using toSorted() without mutating the original array.
+    Concepts: toSorted, let/const, arrow functions.
+
+[ ] Task 8 (Feature 8): Show Total for Each Category
+    Files: app.js (renderCategoryTotals, renderApp)
+    What to build:
+    - Aggregate spending per category using reduce() and nullish coalescing
+      (??) for missing category keys.
+    - Convert the result with Object.entries() and render <li
+      class="category-total-item"> elements into #category-totals using map(),
+      destructuring, and template literals.
+    Concepts: reduce, nullish coalescing (??), objects & arrays,
+              destructuring, map, template literals, DOM updates.
+
+[ ] Task 9: Final 5-Question Knowledge Quiz
+    - Review and answer 5 quiz questions covering all JavaScript concepts
+      practiced in the project.
+
+------------------------------------------------------------------------
+REQUIRED JAVASCRIPT CONCEPTS CHECKLIST (20/20)
+------------------------------------------------------------------------
+[ ] let / const
+[ ] arrow functions
+[ ] objects and arrays
+[ ] template literals
+[ ] destructuring
+[ ] spread (...)
+[ ] map
+[ ] filter
+[ ] reduce
+[ ] find
+[ ] toSorted
+[ ] optional chaining (?.)
+[ ] nullish coalescing (??)
+[ ] DOM updates
+[ ] form events
+[ ] event delegation
+[ ] localStorage
+[ ] JSON
+[ ] try / catch
+[ ] import / export
