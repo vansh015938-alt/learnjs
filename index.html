@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Ensures mobile browsers scale the layout to the screen width instead of zooming out -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="./style.css" />
+
+    <!--
+      type="module" enables ES module syntax (import/export) and automatically
+      defers execution until HTML parsing finishes (so DOM elements exist when app.js runs).
+      Unlike file:// URLs, ES modules require an HTTP server due to browser CORS rules.
+    -->
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>Expense Tracker</h1>
+        <p class="subtitle">Track spending by category</p>
+      </header>
+
+      <!-- Feature 1: Add Expense Form -->
+      <section class="card" aria-labelledby="add-heading">
+        <h2 id="add-heading">Add Expense</h2>
+
+        <!--
+          novalidate disables the browser's built-in popup validation so your
+          JavaScript submit handler can run and display custom validation errors.
+        -->
+        <form id="expense-form" class="expense-form" novalidate>
+          <div class="field">
+            <label for="title-input">Title</label>
+            <input
+              type="text"
+              id="title-input"
+              name="title"
+              placeholder="e.g., Coffee, Bus ticket"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="amount-input">Amount</label>
+              <input
+                type="number"
+                id="amount-input"
+                name="amount"
+                step="0.01"
+                placeholder="0.00"
+              />
+            </div>
+
+            <div class="field">
+              <label for="category-input">Category</label>
+              <select id="category-input" name="category">
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Hidden automatically via CSS :empty when textContent is "" -->
+          <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn-primary">Add Expense</button>
+        </form>
+      </section>
+
+      <!-- Features 4 & 8: Overall Total & Per-Category Totals -->
+      <section class="card summary-card" aria-labelledby="summary-heading">
+        <div class="summary-header">
+          <h2 id="summary-heading">Summary</h2>
+          <p class="total-display">
+            Total: <strong id="total-amount">$0.00</strong>
+          </p>
+        </div>
+
+        <div class="category-breakdown">
+          <h3>By Category</h3>
+          <!-- Feature 8 renders <li class="category-total-item"> items here -->
+          <ul id="category-totals" class="category-totals"></ul>
+        </div>
+      </section>
+
+      <!-- Features 2, 3, 6, 7: Expense List, Delete, Filter, Sort -->
+      <section class="card" aria-labelledby="list-heading">
+        <div class="list-header">
+          <h2 id="list-heading">Expenses</h2>
+
+          <div class="controls">
+            <label class="control">
+              <span>Filter</span>
+              <select id="filter-category">
+                <option value="all">All Categories</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+
+            <label class="control">
+              <span>Sort</span>
+              <select id="sort-amount">
+                <option value="none">Default Order</option>
+                <option value="asc">Amount: Low to High</option>
+                <option value="desc">Amount: High to Low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p id="empty-message" class="empty-message">
+          No expenses yet. Add one above!
+        </p>
+
+        <!--
+          Features 2 & 3: Each rendered <li> can use these classes/attributes
+          so style.css styles it automatically:
+          <li class="expense-item">
+            <div class="expense-info">
+              <span class="expense-title">Coffee</span>
+              <span class="expense-category">Food</span>
+            </div>
+            <div class="expense-actions">
+              <span class="expense-amount">$4.50</span>
+              <button type="button" class="delete-btn" data-id="...">Delete</button>
+            </div>
+          </li>
+        -->
+        <ul id="expense-list" class="expense-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>
